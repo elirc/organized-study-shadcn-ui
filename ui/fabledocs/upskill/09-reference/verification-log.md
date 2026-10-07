@@ -49,3 +49,7 @@ Running log of what was inspected while authoring this curriculum. Date: 2026-07
 ## Anchor-checking discipline
 
 Every `path:line` anchor in this curriculum was written with the file open at that range during authoring. If you find a drifted anchor (this repo moves fast), the file path is still your map — search the symbol name.
+
+## Refinement pass (2026-10-07)
+
+Static only; nothing installed or run. All 1,147 relative links and 1,218 line-anchored citations in `fabledocs/` were resolved by script against this snapshot: every target exists and every anchor is within its file's length. I re-read R2 (`is-safe-target.ts` L77-L85: the Windows branch is `startsWith(cwd)` with no separator) and R3 (`fetcher.ts` L45-L51 and L121-L124: the promise is cached before it settles and never evicted). Both match the register. R9 now carries concrete evidence: the fetch cache key is the URL alone (L42-L47), and per-call auth headers are read inside the cached promise (L52-L60).
